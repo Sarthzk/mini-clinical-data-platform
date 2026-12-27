@@ -1,0 +1,8 @@
+data/
+out*/
+.salt
+.venv/
+__pycache__/
+.pytest_cache/
+*.pdf
+.DS_Store
