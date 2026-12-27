@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Clinical Data Platform</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#14181f;--mute:#5a6472;--line:#dde2ea;--accent:#1d4ed8;--code:#0f172a;--codeink:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#151b23;--ink:#e6edf3;--mute:#9aa6b4;--line:#2b333f;--accent:#7aa2ff;--code:#05080d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:820px;margin:0 auto;padding:48px 20px 64px}h1{font-size:2.1rem;line-height:1.2;margin:0 0 12px}
+h2{font-size:1.25rem;margin:40px 0 12px}p{margin:8px 0}.lead{font-size:1.1rem;color:var(--mute)}a{color:var(--accent)}
+ol.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.flow li,.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.flow b{display:block;color:var(--accent)}.flow span{font-size:.9rem;color:var(--mute)}
+pre{background:var(--code);color:var(--codeink);border-radius:10px;padding:14px;overflow-x:auto;font-size:.82rem;line-height:1.45}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;padding:7px 12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}li{margin:4px 0}footer{margin-top:48px;font-size:.85rem;color:var(--mute)}
+</style></head><body><main>
+<h1>Mini Clinical Data Platform</h1>
+<p class="lead">Turns four raw patient files into one private dataset that researchers can count against, without seeing any patient.</p>
+<p><a href="https://github.com/Sarthzk/mini-clinical-data-platform">Code and setup instructions on GitHub</a></p>
+
+<h2>One command, five steps</h2>
+<ol class="flow">
+<li><b>1. Load</b><span>Four CSV files. Unreadable lines are logged.</span></li>
+<li><b>2. Clean</b><span>One date format, generic drug names, one unit per test.</span></li>
+<li><b>3. Protect</b><span>Made-up IDs, shifted dates, direct identifiers removed.</span></li>
+<li><b>4. Check</b><span>Every row accounted for. Output searched for identifiers.</span></li>
+<li><b>5. Query</b><span>Counts only. Under 10 is refused.</span></li>
+</ol>
+
+<h2>Sample run on invented patients</h2>
+<p>These files contain 12 good patients and deliberately broken rows. No hackathon data appears on this page.</p>
+<pre>file                    rows in       kept  removed rejected
+patients.csv                 15         12        0        3
+conditions.csv               13         13        0        0
+medications.csv              13         13        0        0
+observations.csv             22         12        1        9
+second check of the research answer: match
+privacy check passed.</pre>
+
+<h2>What happened to each bad row</h2>
+<div class="scroll"><table><tr><th>file</th><th>line</th><th>action</th><th>reason</th></tr><tr><td>medications.csv</td><td>14</td><td>changed</td><td>stop before start: stop blanked</td></tr><tr><td>observations.csv</td><td>14</td><td>rejected</td><td>unit not accepted for this test</td></tr><tr><td>observations.csv</td><td>15</td><td>rejected</td><td>impossible or unreadable date</td></tr><tr><td>observations.csv</td><td>16</td><td>rejected</td><td>unknown or rejected patient</td></tr><tr><td>observations.csv</td><td>17</td><td>rejected</td><td>blank value</td></tr><tr><td>observations.csv</td><td>18</td><td>rejected</td><td>value is not a number</td></tr><tr><td>observations.csv</td><td>19</td><td>rejected</td><td>HbA1c outside possible range</td></tr><tr><td>observations.csv</td><td>20</td><td>rejected</td><td>date in the future</td></tr><tr><td>observations.csv</td><td>21</td><td>rejected</td><td>date before birth</td></tr><tr><td>observations.csv</td><td>22</td><td>removed</td><td>identical repeat row</td></tr><tr><td>observations.csv</td><td>23</td><td>rejected</td><td>line could not be read (wrong layout)</td></tr><tr><td>patients.csv</td><td>14</td><td>rejected</td><td>impossible or missing birth date</td></tr><tr><td>patients.csv</td><td>15</td><td>rejected</td><td>same patient ID with different details</td></tr><tr><td>patients.csv</td><td>16</td><td>rejected</td><td>same patient ID with different details</td></tr></table></div>
+
+<h2>Asking the research question</h2>
+<p>Adults on metformin with type 2 diabetes who had an HbA1c above 5.7% on a later day. On the invented patients:</p>
+<pre>$ python query.py --saved research_question
+12
+
+$ python query.py --diagnosis 427089005     # only one patient has this
+Refused: fewer than 10 patients match, so no number is shown</pre>
+
+<h2>Privacy</h2>
+<ul>
+<li>Names, ID numbers, address, coordinates, birth date, race and ethnicity are never written out.</li>
+<li>Patient IDs become salted HMAC-SHA256 codes. The salt stays out of the repository.</li>
+<li>All of a patient's dates move back by the same secret number of days, so their order is unchanged.</li>
+<li>If any raw identifier is found in the output, nothing is saved.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+<li>Pseudonymised, not anonymous. Someone who already knows a person's history could still find them.</li>
+<li>A minimum count of 10 does not stop someone subtracting two large counts. A real service would need query logging and overlap checks.</li>
+<li>All patients are synthetic, so no result says anything about real medicine.</li>
+</ul>
+<footer>Built for Dumroo Hackathon, Problem 3. Data source: Coherent Data Set, MITRE, CC BY 4.0.</footer>
+</main></body></html>

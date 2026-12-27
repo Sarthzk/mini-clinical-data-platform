@@ -2,6 +2,8 @@
 
 Turns four raw clinical CSV files into one private dataset that researchers can count against.
 
+Project page: https://sarthzk.github.io/mini-clinical-data-platform/
+
 ## Setup (Python 3.11 or newer, tested on 3.14)
 
 ```bash
