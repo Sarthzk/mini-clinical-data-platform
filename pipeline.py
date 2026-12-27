@@ -27,7 +27,8 @@ def run(data: Path, out: Path, salt_file: Path) -> list:
     shutil.rmtree(building, ignore_errors=True)
     building.mkdir()
     try:
-        con = duckdb.connect()                 # in memory: raw data is never written to disk
+        # In memory, with spilling to disk turned off, so raw data is never written to a temp file.
+        con = duckdb.connect(config={"temp_directory": ""})
         loaded = load.load(con, data)
         clean.clean(con)
         row_table = clean.row_check(con, loaded)
