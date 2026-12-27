@@ -18,13 +18,17 @@ class BadInput(Exception):
     """The data folder cannot be processed at all."""
 
 
+def read_header(path: Path) -> list:
+    with open(path, encoding="utf-8-sig", errors="replace", newline="") as f:
+        return next(csv.reader(f), [])
+
+
 def check_folder(folder: Path) -> None:
     for name, needed in REQUIRED.items():
         path = folder / f"{name}.csv"
         if not path.is_file():
             raise BadInput(f"missing file: {name}.csv")
-        with open(path, encoding="utf-8-sig", errors="replace", newline="") as f:
-            header = next(csv.reader(f), [])
+        header = read_header(path)
         missing = [c for c in needed if c not in header]
         if missing:
             raise BadInput(f"{name}.csv is missing columns: {', '.join(missing)}")
@@ -45,13 +49,19 @@ def load(con: duckdb.DuckDBPyConnection, folder: Path) -> dict:
         path = folder / f"{name}.csv"
         con.execute("drop table if exists reject_errors")
         con.execute("drop table if exists reject_scans")
+        # The format is stated, not guessed, so one odd line cannot change how the file is read.
+        columns = {column: "VARCHAR" for column in read_header(path)}
         # parallel=false keeps file order, so we can give every record its line number.
-        con.execute(
-            f"""create table tmp as select row_number() over () as n, * from read_csv(
-                    ?, header=true, all_varchar=true, delim=',', quote='"', escape='"',
-                    nullstr='', parallel=false, store_rejects=true, max_line_size=10000000)""",
-            [str(path)],
-        )
+        try:
+            con.execute(
+                f"""create table tmp as select row_number() over () as n, * from read_csv(
+                        ?, auto_detect=false, columns=?, header=true, delim=',', quote='"', escape='"',
+                        nullstr='', parallel=false, store_rejects=true, max_line_size=10000000)""",
+                [str(path), columns],
+            )
+        except duckdb.InvalidInputException:
+            raise BadInput(f"{name}.csv could not be parsed. Check for mixed line endings "
+                           "(Windows and Unix) or an unclosed quote.") from None
         bad = [r[0] for r in con.execute("select distinct line from reject_errors order by 1").fetchall()]
         loaded = con.execute("select count(*) from tmp").fetchone()[0]
         # The n-th loaded record sits on the n-th line that was not rejected (line 1 is the header).

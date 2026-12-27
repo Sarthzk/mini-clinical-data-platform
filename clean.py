@@ -8,6 +8,7 @@ import math
 
 import pandas as pd
 
+from load import BadInput
 from rules import HBA1C, HBA1C_MAX, LONG_TEXT, UNIT_ALIASES, fix_unit, generic_name, lab_units
 
 EVENT_DATE = {"conditions": "START", "medications": "START", "observations": "DATE"}
@@ -171,7 +172,7 @@ def row_check(con, loaded: dict) -> list:
                                                   count(*) filter (action = 'rejected')
                                            from log where file = ?""", [file]).fetchone()
         if rows_in != kept + removed + rejected:
-            raise RuntimeError(f"row check failed for {file}: {rows_in} in, "
-                               f"{kept} kept + {removed} removed + {rejected} rejected")
+            raise BadInput(f"row check failed for {file}: {rows_in} rows in, but {kept} kept + {removed} "
+                           f"removed + {rejected} rejected. Look for an unclosed quote in the file.")
         table.append((file, rows_in, kept, removed, rejected))
     return table

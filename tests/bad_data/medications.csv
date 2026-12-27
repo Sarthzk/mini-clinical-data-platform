@@ -1,0 +1,14 @@
+START,STOP,PATIENT,ENCOUNTER,CODE,DESCRIPTION
+2018-01-10T23:30:00Z,,t01,enc-t01-2018-01-10T23:30:00Z,860975,Metformin hydrochloride 500 MG Oral Tablet
+2018-01-10T23:30:00Z,,t02,enc-t02-2018-01-10T23:30:00Z,860975,Metformin hydrochloride 500 MG Oral Tablet
+2018-01-10T23:30:00Z,,t03,enc-t03-2018-01-10T23:30:00Z,860975,Metformin hydrochloride 500 MG Oral Tablet
+2018-01-10T23:30:00Z,,t04,enc-t04-2018-01-10T23:30:00Z,860975,Metformin hydrochloride 500 MG Oral Tablet
+2018-01-10T23:30:00Z,,t05,enc-t05-2018-01-10T23:30:00Z,860975,Metformin hydrochloride 500 MG Oral Tablet
+2018-01-10T23:30:00Z,,t06,enc-t06-2018-01-10T23:30:00Z,860975,Metformin hydrochloride 500 MG Oral Tablet
+2018-01-10T23:30:00Z,,t07,enc-t07-2018-01-10T23:30:00Z,860975,Metformin hydrochloride 500 MG Oral Tablet
+2018-01-10T23:30:00Z,,t08,enc-t08-2018-01-10T23:30:00Z,860975,Metformin hydrochloride 500 MG Oral Tablet
+2018-01-10T23:30:00Z,,t09,enc-t09-2018-01-10T23:30:00Z,860975,Metformin hydrochloride 500 MG Oral Tablet
+2018-01-10T23:30:00Z,,t10,enc-t10-2018-01-10T23:30:00Z,860975,Metformin hydrochloride 500 MG Oral Tablet
+2018-01-10T23:30:00Z,,t11,enc-t11-2018-01-10T23:30:00Z,860975,Metformin hydrochloride 500 MG Oral Tablet
+2018-01-10T23:30:00Z,,t12,enc-t12-2018-01-10T23:30:00Z,860975,Metformin hydrochloride 500 MG Oral Tablet
+2019-05-10T10:00:00Z,2019-05-01T10:00:00Z,t02,enc-t02-2019-05-10T10:00:00Z,310965,Ibuprofen 200 MG Oral Tablet

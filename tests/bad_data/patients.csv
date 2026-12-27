@@ -1,0 +1,16 @@
+Id,BIRTHDATE,DEATHDATE,SSN,DRIVERS,PASSPORT,FIRST,LAST,MAIDEN,ADDRESS,BIRTHPLACE,LAT,LON,GENDER,STATE
+t01,1960-01-01,,999-00-t01,S999t01,Xt01X,Testfirstt01,Testlastt01,,t01 Invented Street,Nowheret01 Test,11.t01,-22.t01,F,Teststate
+t02,1960-01-01,,999-00-t02,S999t02,Xt02X,Testfirstt02,Testlastt02,,t02 Invented Street,Nowheret02 Test,11.t02,-22.t02,F,Teststate
+t03,1960-01-01,,999-00-t03,S999t03,Xt03X,Testfirstt03,Testlastt03,,t03 Invented Street,Nowheret03 Test,11.t03,-22.t03,F,Teststate
+t04,1960-01-01,,999-00-t04,S999t04,Xt04X,Testfirstt04,Testlastt04,,t04 Invented Street,Nowheret04 Test,11.t04,-22.t04,F,Teststate
+t05,1960-01-01,,999-00-t05,S999t05,Xt05X,Testfirstt05,Testlastt05,,t05 Invented Street,Nowheret05 Test,11.t05,-22.t05,F,Teststate
+t06,1960-01-01,,999-00-t06,S999t06,Xt06X,Testfirstt06,Testlastt06,,t06 Invented Street,Nowheret06 Test,11.t06,-22.t06,F,Teststate
+t07,1960-01-01,,999-00-t07,S999t07,Xt07X,Testfirstt07,Testlastt07,,t07 Invented Street,Nowheret07 Test,11.t07,-22.t07,F,Teststate
+t08,1960-01-01,,999-00-t08,S999t08,Xt08X,Testfirstt08,Testlastt08,,t08 Invented Street,Nowheret08 Test,11.t08,-22.t08,F,Teststate
+t09,1960-01-01,,999-00-t09,S999t09,Xt09X,Testfirstt09,Testlastt09,,t09 Invented Street,Nowheret09 Test,11.t09,-22.t09,F,Teststate
+t10,1960-01-01,,999-00-t10,S999t10,Xt10X,Testfirstt10,Testlastt10,,t10 Invented Street,Nowheret10 Test,11.t10,-22.t10,F,Teststate
+t11,1960-01-01,,999-00-t11,S999t11,Xt11X,Testfirstt11,Testlastt11,,t11 Invented Street,Nowheret11 Test,11.t11,-22.t11,F,Teststate
+t12,1960-01-01,,999-00-t12,S999t12,Xt12X,Testfirstt12,Testlastt12,,t12 Invented Street,Nowheret12 Test,11.t12,-22.t12,F,Teststate
+t90,1990-02-30,,999-00-t90,S999t90,Xt90X,Testfirstt90,Testlastt90,,t90 Invented Street,Nowheret90 Test,11.t90,-22.t90,F,Teststate
+t91,1960-01-01,,999-00-t91,S999t91,Xt91X,Testfirstt91,Testlastt91,,t91 Invented Street,Nowheret91 Test,11.t91,-22.t91,F,Teststate
+t91,1975-05-05,,999-00-t91,S999t91,Xt91X,Testfirstt91,Testlastt91,,t91 Invented Street,Nowheret91 Test,11.t91,-22.t91,F,Teststate
