@@ -9,9 +9,11 @@ from pathlib import Path
 
 import duckdb
 
+import check_answer
 import clean
 import load
 import privacy
+import query
 import report
 
 OUTPUTS = ("clinical.duckdb", "quality_report.md", "rejected_rows.csv")
@@ -32,14 +34,24 @@ def run(data: Path, out: Path, salt_file: Path) -> list:
         privacy.publish(con, privacy.load_salt(salt_file), building / "clinical.duckdb")
         text = report.build(con, row_table)
         privacy.leak_check(con, text)          # also covers rejected_rows.csv, which is out.log
-        (building / "quality_report.md").write_text(text, encoding="utf-8")
         con.execute("copy out.log to '{}' (header)".format(str(building / "rejected_rows.csv").replace("'", "''")))
         con.close()
+        text += second_check(data, building / "clinical.duckdb")
+        (building / "quality_report.md").write_text(text, encoding="utf-8")
         for name in OUTPUTS:
             (building / name).replace(out / name)
         return row_table
     finally:
         shutil.rmtree(building, ignore_errors=True)
+
+
+def second_check(data: Path, db: Path) -> str:
+    """Compare the research answer with a calculation from the raw files. Says only match or differs."""
+    question = query.saved_question("research_question")
+    same = query._count(db, **question) == check_answer.raw_answer(data, question)
+    verdict = "match" if same else ("differs (check the rejected and changed rows above: "
+                                    "they can cause a real difference)")
+    return f"\n## Second check of the research question\n\nRaw files against clean dataset: **{verdict}**\n"
 
 
 def main() -> int:
@@ -60,6 +72,8 @@ def main() -> int:
     print(f"{'file':20}{'rows in':>11}{'kept':>11}{'removed':>9}{'rejected':>9}")
     for name, rows_in, kept, removed, rejected in row_table:
         print(f"{name:20}{rows_in:>11,}{kept:>11,}{removed:>9,}{rejected:>9,}")
+    report_text = (args.out / "quality_report.md").read_text(encoding="utf-8")
+    print("second check of the research answer:", "match" if "**match**" in report_text else "DIFFERS, see report")
     print(f"privacy check passed. Output in {args.out}/")
     return 0
 
