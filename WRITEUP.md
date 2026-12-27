@@ -5,6 +5,7 @@ One command loads the four files into DuckDB in memory, cleans them, replaces id
 and only then saves. Raw data is never written to disk.
 
 Three checks make the result hard to get silently wrong:
+
 1. **Every row is accounted for.** Rows in (counted by a second CSV parser) must equal kept + removed + rejected.
 2. **Nothing is saved until it is safe.** Only an approved list of columns is allowed, and the output is
    searched for every raw identifier.
@@ -24,6 +25,7 @@ lower the risk of identification but do not remove it.
 A limit of 10 stops one small query, not two large ones. If "diabetes and metformin" and "diabetes,
 metformin and a later test" differ by one, subtracting them describes one person. Changing a threshold
 from 5.7 to 5.8 does the same. We would:
+
 1. Run queries through a server, so users cannot open the database, and log each query per user.
 2. Compare each new set of patients with earlier ones; refuse if they differ by 1 to 9 patients.
 3. Refuse a count when the *rest* of the population would be under 10.
@@ -40,6 +42,7 @@ conversion and no combined-query blocking code (the brief asks for an explanatio
 tests and these documents. I approved the rules and the phased plan before code was written.
 
 **What it got wrong:**
+
 - A test with one broken line crashed the loader. The AI first blamed DuckDB's format auto-detection.
   The real cause was mixed line endings in the test file it had generated. It now stops with a clear message.
 - Its drug-name rules missed the salt "hydrobromide", found by reading the full list of mapped names.
@@ -47,6 +50,7 @@ tests and these documents. I approved the rules and the phased plan before code 
 - Its first row check ended in a raw traceback on an unclosed quote.
 
 **What I changed or rejected:**
+
 - My own starting rule was to generalise dates. We rejected it, because the question needs day order,
   and shifted dates instead.
 - Saving whole rejected rows was rejected, because they contain identifiers.
