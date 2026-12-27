@@ -39,7 +39,7 @@ conversion and no combined-query blocking code (the brief asks for an explanatio
 
 ## AI log
 **Used Claude Code for:** reading the brief, profiling the data, proposing cleaning rules, writing the code,
-tests and these documents. I approved the rules and the phased plan before code was written.
+tests and these documents, and the demo video (real command output with a computer voice). I approved the rules and the phased plan before code was written.
 
 **What it got wrong:**
 
